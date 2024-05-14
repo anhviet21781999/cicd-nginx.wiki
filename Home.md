@@ -1,9 +1,14 @@
 Welcome to the cicd-nginx wiki!
+
+
+
 Here is my SimPle project to practice CICD with Jenkins 
 I use 3 devices to build this project
 Jenkins container : 192.168.0.7
 Nginx server : 192.168.0.6
 Backup server : 
+
+
 1/ install and config Docker
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
 
