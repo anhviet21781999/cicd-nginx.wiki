@@ -1,6 +1,9 @@
 Welcome to the cicd-nginx wiki!
 
 
+![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/e544227e-b40d-4793-bb32-d5ece03875e6)
+
+
 
 Here is my SimPle project to practice CICD with Jenkins 
 I use 3 devices to build this project
