@@ -8,9 +8,13 @@ Welcome to the cicd-nginx wiki!
 
 Here is my SimPle project to practice CICD with Jenkins 
 I use 3 devices to build this project
+
 Jenkins container : 192.168.0.7
+
 Nginx server : 192.168.0.6
+
 SonarQube : 192.168.0.2 
+
 Nexus : 192.168.0.6
 
 1/ install and config Docker
