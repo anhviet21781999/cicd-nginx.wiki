@@ -1,7 +1,8 @@
 Welcome to the cicd-nginx wiki!
 
 
-![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/e544227e-b40d-4793-bb32-d5ece03875e6)
+![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/df58079f-33d0-43db-b5dc-413717e20594)
+
 
 
 
@@ -9,8 +10,8 @@ Here is my SimPle project to practice CICD with Jenkins
 I use 3 devices to build this project
 Jenkins container : 192.168.0.7
 Nginx server : 192.168.0.6
-Backup server : 
-
+SonarQube : 192.168.0.2 
+Nexus : 192.168.0.6
 
 1/ install and config Docker
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
@@ -34,12 +35,30 @@ root@ubuntu-bionic:/var/opt# curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.
 https://www.geeksforgeeks.org/how-to-add-git-credentials-in-jenkins/
 
 
+
+
 --- generate ssh key
 ssh-keygen -t rsa
 cat ~/.ssh/id_rsa.pub 
 --- then copy this file to [github ](https://github.com/settings/ssh/new)
 
-4/ Create pipeline project 
+5/ Install and interage sonarqube with jenkins
+![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/0d0622ae-6114-47aa-99c1-3051d3fb72ed)
+
+$> docker run -d --name sonarqube \
+    -p 9000:9000 \
+    -e SONAR_JDBC_URL=... \
+    -e SONAR_JDBC_USERNAME=... \
+    -e SONAR_JDBC_PASSWORD=... \
+    -v sonarqube_data:/opt/sonarqube/data \
+    -v sonarqube_extensions:/opt/sonarqube/extensions \
+    -v sonarqube_logs:/opt/sonarqube/logs \
+    <image_name>
+
+access web : http://localhost:9000/ . Usr/pass : admin/admin
+
+
+6/ Create pipeline project 
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/8cd1832d-b7e5-4fe5-8322-67bc10c3166e)
 
 --- pipeline {
@@ -110,4 +129,3 @@ cat ~/.ssh/id_rsa.pub
 
 
 
-5/ 
