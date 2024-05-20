@@ -61,7 +61,8 @@ access web : http://localhost:9000/ . Usr/pass : admin/admin
 6/ Create pipeline project 
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/8cd1832d-b7e5-4fe5-8322-67bc10c3166e)
 
---- pipeline {
+
+pipeline {
     agent any
 
     environment {
@@ -69,31 +70,31 @@ access web : http://localhost:9000/ . Usr/pass : admin/admin
         NGINX_SERVER = '192.168.0.6'
         NGINX_USERNAME = 'root'
         NGINX_SSH_CREDENTIALS = 'nginx-cicd1'
+        SONARQUBE_SERVER_URL = 'http://192.168.0.2:9000'
+        SONARQUBE_LOGIN = credentials('sonar') // Use the credential named 'sonar' to authenticate with SonarQube
     }
 
     stages {
         stage('Fetch Code') {
             steps {
-                script {
-                    try {
-                        git branch: 'main', url: env.GIT_REPO
-                    } catch (Exception e) {
-                        echo "Failed to fetch code from the repository: ${e.message}"
-                        error("Failed to fetch code from the repository")
-                    }
-                }
+                git branch: 'main', url: env.GIT_REPO
             }
         }
 
         stage('Run Tests') {
             steps {
-                script {
-                    try {
-                        sh 'mvn clean test' 
-                    } catch (Exception e) {
-                        echo "Tests failed: ${e.message}"
-                        error("Tests failed")
-                    }
+                // Run Maven tests
+                sh 'mvn clean test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv(installationName: 'sonar') {
+                    sh '''
+                    export MAVEN_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED"
+                    mvn sonar:sonar -Dsonar.host.url=${SONARQUBE_SERVER_URL} -Dsonar.login=${SONARQUBE_LOGIN}
+                    '''
                 }
             }
         }
@@ -101,14 +102,8 @@ access web : http://localhost:9000/ . Usr/pass : admin/admin
         stage('Deploy to Nginx Server') {
             steps {
                 script {
-                    try {
-                        sshagent(['nginx-cicd1']) {
-                            // Copy các file đã được thay đổi và cập nhật tên lên máy chủ Nginx
-                            sh "scp -r ./* ${env.NGINX_USERNAME}@${env.NGINX_SERVER}:/var/www/vietanh/html"
-                        }
-                    } catch (Exception e) {
-                        echo "Failed to deploy to Nginx Server: ${e.message}"
-                        error("Failed to deploy to Nginx Server")
+                    sshagent(['nginx-cicd1']) {
+                        sh "scp -r ./* ${NGINX_USERNAME}@${NGINX_SERVER}:/var/www/vietanh/html"
                     }
                 }
             }
@@ -124,6 +119,8 @@ access web : http://localhost:9000/ . Usr/pass : admin/admin
         }
     }
 }
+
+
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/c7873af0-c6a4-402d-9b53-9b6f512811b1)
 
 
