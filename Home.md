@@ -133,5 +133,36 @@ pipeline {
 
 6/ Using prometheus and grafana to monitoring 
 
+{config file}
+# my global config
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: "node_exporter"
+    static_configs:
+      - targets: ["192.168.0.6:9100"]  # Thay đổi địa chỉ IP này thành địa chỉ IP của máy chạy Node Exporter của bạn
+
+
+
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/0f932a68-9dfc-484e-8f63-3703de03ac23)
 
