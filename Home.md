@@ -159,7 +159,8 @@ scrape_configs:
       - targets: ["localhost:9090"]
   - job_name: "node_exporter"
     static_configs:
-      - targets: ["192.168.0.6:9100"]  `
+      - targets: ["192.168.0.6:9100"]`
+
 
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/0f932a68-9dfc-484e-8f63-3703de03ac23)
 
