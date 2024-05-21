@@ -133,7 +133,7 @@ pipeline {
 
 6/ Using prometheus and grafana to monitoring 
 
-{config file}
+`
 # my global config
 global:
   scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
@@ -162,7 +162,7 @@ scrape_configs:
     static_configs:
       - targets: ["192.168.0.6:9100"]  # Thay đổi địa chỉ IP này thành địa chỉ IP của máy chạy Node Exporter của bạn
 
-
+`
 
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/0f932a68-9dfc-484e-8f63-3703de03ac23)
 
