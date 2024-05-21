@@ -18,6 +18,8 @@ SonarQube : 192.168.0.2
 
 Nexus : 192.168.0.6
 
+Grafana and Promotheus : 192.168.0.1
+
 1/ install and config Docker
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
 
