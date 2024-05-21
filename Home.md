@@ -1,7 +1,8 @@
 Welcome to the cicd-nginx wiki!
 
 
-![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/df58079f-33d0-43db-b5dc-413717e20594)
+![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/1dc46b2e-c6f3-4393-a92d-3b2fb80ccb8b)
+
 
 
 
@@ -128,5 +129,7 @@ pipeline {
 ![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/c7873af0-c6a4-402d-9b53-9b6f512811b1)
 
 
+6/ Using prometheus and grafana to monitoring 
 
+![image](https://github.com/anhviet21781999/cicd-nginx/assets/57383797/0f932a68-9dfc-484e-8f63-3703de03ac23)
 
