@@ -7,7 +7,8 @@ Welcome to the cicd-nginx wiki!
 
 
 
-Here is my SimPle project to practice CICD with Jenkins 
+Here is my SimPle project to practice CICD with Jenkins .
+
 
 
 Jenkins container : 192.168.0.7
